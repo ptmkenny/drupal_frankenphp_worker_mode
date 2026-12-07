@@ -42,22 +42,6 @@
         }
       },
       {
-        "description": "Reset kernel preparation and release the request even when termination fails (FrankenPHP workers)",
-        "url": "https://git.drupalcode.org/project/drupal/-/merge_requests/17249.diff",
-        "extra": {
-          "issue-tracker-url": "https://www.drupal.org/project/drupal/issues/3626014",
-          "purpose": "frankenphp"
-        }
-      },
-      {
-        "description": "Restore router context after error-page subrequests (FrankenPHP workers)",
-        "url": "https://git.drupalcode.org/project/drupal/-/merge_requests/17248.diff",
-        "extra": {
-          "issue-tracker-url": "https://www.drupal.org/project/drupal/issues/3626006",
-          "purpose": "frankenphp"
-        }
-      },
-      {
         "description": "PageCache cannot handle multiple main requests (FrankenPHP workers)",
         "url": "https://git.drupalcode.org/project/drupal/-/merge_requests/5745/diffs.patch",
         "extra": {

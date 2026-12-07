@@ -5,7 +5,7 @@ This repo contains experimental code for getting Drupal to run on FrankenPHP's w
 ## Warning
 
 - This is experimental. Optimistically, Drupal core needs 20+ commits to officially support FrankenPHP worker mode, and contrib will need even more.
-- I tested on Drupal 12 beta 1. This code will definitely not work on [anything less than 11.4 because it needs symfony/runtime](https://www.drupal.org/project/drupal/issues/3313404).
+- I tested on Drupal 12.0.0-rc1. This code will definitely not work on [anything less than 11.4 because it needs symfony/runtime](https://www.drupal.org/project/drupal/issues/3313404).
 
 ## AI Disclosure
 
@@ -64,3 +64,9 @@ GPL-2.0-or-later, the same as Drupal core. See [LICENSE.txt](LICENSE.txt).
 
 - `patches/core-persistent-request-reset.patch`: when the worker reboots the kernel (because another process rebuilt the container, or a service reset failed), `drupal_static_reset()` now runs before `\Drupal::unsetContainer()` instead of after it. Since Drupal 12.0.0-beta1 ([#3037054](https://www.drupal.org/project/drupal/issues/3037054)), `drupal_static_reset()` uses `\Drupal::cache('memory')` to trigger its deprecation only once. Calling it after the container is unset threw `ContainerNotInitializedException`, so the first request after a `drush cr` or similar was a fatal error.
 
+### 2026-12-08
+
+Updated the patches for Drupal 12.0.0-rc1:
+
+- `patches.json`: removed two MRs that were committed to core before 12.0.0-rc1: [#3626014](https://www.drupal.org/project/drupal/issues/3626014) (`DrupalKernel::terminate()` leaves the main request on the stack when termination throws) and [#3626006](https://www.drupal.org/project/drupal/issues/3626006) (`DefaultExceptionHtmlSubscriber` leaves the router with a detached request context after error-page subrequests).
+- `patches/core-persistent-entity-type-manager-reset.patch`: rebased onto the constructor property promotion in `EntityTypeManager` ([#3278431](https://www.drupal.org/project/drupal/issues/3278431)). `$classResolver` and `$container` stay promoted. `$stringTranslation` and `$entityLastInstalledSchemaRepository` are plain constructor parameters that accept either the service or a service closure, and their properties are declared without a type so they can stay NULL when a closure is passed.
