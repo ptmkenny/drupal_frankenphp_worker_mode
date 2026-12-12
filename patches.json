@@ -76,15 +76,6 @@
         }
       },
       {
-        "description": "Redirect only the next response in GotoAction so the listener does not stay on a reused event dispatcher (FrankenPHP workers)",
-        "url": "https://git.drupalcode.org/project/drupal/-/merge_requests/17272.diff",
-        "extra": {
-          "issue-tracker-url": "https://www.drupal.org/project/drupal/issues/3626369",
-          "purpose": "frankenphp",
-          "source": "dev/drupal branch persistent_goto_action_listener"
-        }
-      },
-      {
         "description": "Remove event listeners added at runtime when the event dispatcher is reset (FrankenPHP workers)",
         "url": "patches/core-persistent-event-dispatcher-reset.patch",
         "extra": {
@@ -151,14 +142,6 @@
         "url": "https://git.drupalcode.org/project/drupal/-/merge_requests/17267.diff",
         "extra": {
           "issue-tracker-url": "https://www.drupal.org/project/drupal/issues/3626324",
-          "purpose": "frankenphp"
-        }
-      },
-      {
-        "description": "PathValidator does not restore router context when matching throws an unhandled exception",
-        "url": "https://git.drupalcode.org/project/drupal/-/merge_requests/17271.diff",
-        "extra": {
-          "issue-tracker-url": "https://www.drupal.org/project/drupal/issues/3626367",
           "purpose": "frankenphp"
         }
       }
