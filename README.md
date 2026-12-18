@@ -4,8 +4,8 @@ This repo contains experimental code for getting Drupal to run on FrankenPHP's w
 
 ## Warning
 
-- This is experimental. Optimistically, Drupal core needs 20+ commits to officially support FrankenPHP worker mode, and contrib will need even more.
-- I tested on Drupal 12.0.0-rc1. This code will definitely not work on [anything less than 11.4 because it needs symfony/runtime](https://www.drupal.org/project/drupal/issues/3313404).
+- This is experimental. Optimistically, Drupal core needs 10+ commits to officially support FrankenPHP worker mode, and contrib will need even more.
+- I tested with Drupal 12. This code will definitely not work on [anything less than 11.4 because it needs symfony/runtime](https://www.drupal.org/project/drupal/issues/3313404).
 
 ## AI Disclosure
 
