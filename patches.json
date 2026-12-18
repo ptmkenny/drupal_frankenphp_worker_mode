@@ -144,6 +144,14 @@
           "issue-tracker-url": "https://www.drupal.org/project/drupal/issues/3626324",
           "purpose": "frankenphp"
         }
+      },
+      {
+        "description": "ResourceObjectNormalizationCacher should clear its queue after writing to the cache",
+        "url": "https://git.drupalcode.org/project/drupal/-/merge_requests/18362.diff",
+        "extra": {
+          "issue-tracker-url": "https://www.drupal.org/project/drupal/issues/3648034",
+          "purpose": "frankenphp"
+        }
       }
     ]
   }
